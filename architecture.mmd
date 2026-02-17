@@ -1,0 +1,87 @@
+%% Soccer Discord Agents - Multi-Agent System Architecture
+%% Agent interactions, data flow, and evaluation layer
+
+graph TD
+    %% User Interface
+    User[Discord User] -->|message in monitored channel| Bot[Discord Bot]
+    User -->|/hype slash command| Bot
+    Bot -->|factual query| CoachGuard[Coach Guard - Prompt Injection Check]
+    Bot -->|hype query, intent pre-set| CoachGuard
+
+    %% Permission Check
+    Bot -.->|/hype permission check| AllowList[HYPE_ALLOWED_USERS]
+
+    %% Input Safety
+    CoachGuard -->|safe, no intent set| Classify[Coach Classify - Intent Router]
+    CoachGuard -->|safe, intent pre-set| WikiMan[Wiki Man Agent]
+    CoachGuard -->|unsafe| Respond[Coach Respond]
+
+    %% Intent Routing
+    Classify -->|factual| WikiMan
+    Classify -->|hype| WikiMan
+    Classify -->|unclassifiable| Respond
+
+    %% Wiki Man Tools
+    WikiMan -->|historical query| RAG[Soccer Search Tool]
+    WikiMan -->|live query| APITool[Soccer API Tool]
+    WikiMan -->|team lookup| LeagueMappings[League Mappings JSON]
+    APITool -->|MCP protocol| MCP[soccer-data MCP Server]
+    RAG --- VectorStore[(ChromaDB - Persistent)]
+
+    %% Data Ingestion
+    Ingest[ingest_data.py] -->|CSV, JSON| Pipeline[RAG Pipeline]
+    Pipeline -->|embeddings| VectorStore
+    Datasets[data/datasets/] --> Ingest
+    ClearStore[clear_vectorstore.py] -->|delete| VectorStore
+
+    %% Error Path
+    WikiMan -->|unknown team/league error| Respond
+
+    %% Factual Path
+    WikiMan -->|factual response| Critic[Critic Agent]
+    Critic -->|factual approved or issues noted| Respond
+
+    %% Hype Path
+    WikiMan -->|data for hype| HypeMan[Hype Man Agent]
+    HypeMan -->|hype post| Critic
+    Critic -->|hype approved| Respond
+    Critic -->|corrections needed, max 3 cycles| HypeMan
+    Critic -->|max retries exceeded, fallback| Respond
+
+    %% Response Delivery
+    Respond -->|final response| Bot
+    Bot -->|factual answer| User
+    Bot -->|hype post to hype channel| User
+
+    %% Evaluation Layer
+    subgraph Evaluation [Evaluation Layer]
+        LangSmith[LangSmith - Tracing]
+        RAGAS[RAGAS - RAG Metrics]
+        Promptfoo[Promptfoo - Security Testing]
+        Golden[Golden Dataset - Accuracy]
+    end
+
+    CoachGuard -.->|traces| LangSmith
+    WikiMan -.->|traces| LangSmith
+    HypeMan -.->|traces| LangSmith
+    Critic -.->|traces| LangSmith
+    RAG -.->|retrieval metrics| RAGAS
+    CoachGuard -.->|adversarial tests| Promptfoo
+    Respond -.->|end-to-end tests| Golden
+
+    %% Styling
+    classDef agent fill:#4A90D9,stroke:#2C5F8A,color:#fff,stroke-width:2px
+    classDef tool fill:#7B68EE,stroke:#5A4FCF,color:#fff,stroke-width:2px
+    classDef store fill:#2ECC71,stroke:#1A9B52,color:#fff,stroke-width:2px
+    classDef eval fill:#F39C12,stroke:#D68910,color:#fff,stroke-width:2px
+    classDef safety fill:#E74C3C,stroke:#C0392B,color:#fff,stroke-width:2px
+    classDef user fill:#95A5A6,stroke:#7F8C8D,color:#fff,stroke-width:2px
+    classDef data fill:#1ABC9C,stroke:#16A085,color:#fff,stroke-width:2px
+
+    class CoachGuard,Classify,Respond,WikiMan,HypeMan,Critic agent
+    class RAG,APITool,MCP tool
+    class VectorStore store
+    class LangSmith,RAGAS,Promptfoo,Golden eval
+    class AllowList safety
+    class User,Bot user
+    class Ingest,Pipeline,Datasets,ClearStore,LeagueMappings data

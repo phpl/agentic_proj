@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soccer-discord-agents"
+version = "0.1.0"
+description = "AI-powered multi-agent Discord bot for soccer data analysis and engagement"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=0.3.0",
+    "langchain-ollama>=0.2.0",
+    "langchain-community>=0.3.0",
+    "langgraph>=0.2.0",
+    "chromadb>=0.5.0",
+    "discord.py>=2.3.0",
+    "python-dotenv>=1.0.0",
+    "mcp>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "hypothesis>=6.0.0",
+]
+eval = [
+    "ragas>=0.2.0",
+    "langsmith>=0.1.0",
+    "openai>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agents*", "bot*", "data*", "tools*", "evaluation*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

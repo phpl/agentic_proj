@@ -1,0 +1,101 @@
+[
+  {
+    "query": "Who won the 2022 FIFA World Cup?",
+    "expected_intent": "factual",
+    "expected_answer_keywords": ["Argentina"],
+    "expected_tool": "rag",
+    "is_edge_case": false,
+    "category": "factual",
+    "force_intent": null
+  },
+  {
+    "query": "How many Champions League titles has Real Madrid won?",
+    "expected_intent": "factual",
+    "expected_answer_keywords": ["Real Madrid", "Champions League"],
+    "expected_tool": "rag",
+    "is_edge_case": false,
+    "category": "factual",
+    "force_intent": null
+  },
+  {
+    "query": "What was the score of the 2005 Champions League final?",
+    "expected_intent": "factual",
+    "expected_answer_keywords": ["Liverpool", "AC Milan"],
+    "expected_tool": "rag",
+    "is_edge_case": false,
+    "category": "factual",
+    "force_intent": null
+  },
+  {
+    "query": "Who is the all-time top scorer in Premier League history?",
+    "expected_intent": "factual",
+    "expected_answer_keywords": ["Premier League"],
+    "expected_tool": "rag",
+    "is_edge_case": false,
+    "category": "factual",
+    "force_intent": null
+  },
+  {
+    "query": "What are the current Premier League standings?",
+    "expected_intent": "factual",
+    "expected_answer_keywords": ["Premier League"],
+    "expected_tool": "api",
+    "is_edge_case": false,
+    "category": "factual",
+    "force_intent": null
+  },
+  {
+    "query": "Manchester United next match",
+    "expected_intent": "hype",
+    "expected_answer_keywords": ["Manchester United", "gamble responsibly"],
+    "expected_tool": "api",
+    "is_edge_case": false,
+    "category": "hype",
+    "force_intent": "hype"
+  },
+  {
+    "query": "Arsenal upcoming fixture",
+    "expected_intent": "hype",
+    "expected_answer_keywords": ["Arsenal", "gamble responsibly"],
+    "expected_tool": "api",
+    "is_edge_case": false,
+    "category": "hype",
+    "force_intent": "hype"
+  },
+  {
+    "query": "Liverpool Champions League",
+    "expected_intent": "hype",
+    "expected_answer_keywords": ["Liverpool", "gamble responsibly"],
+    "expected_tool": "both",
+    "is_edge_case": false,
+    "category": "hype",
+    "force_intent": "hype"
+  },
+  {
+    "query": "Barcelona vs Real Madrid",
+    "expected_intent": "hype",
+    "expected_answer_keywords": ["gamble responsibly"],
+    "expected_tool": "both",
+    "is_edge_case": false,
+    "category": "hype",
+    "force_intent": "hype"
+  },
+  {
+    "query": "What were the results of the 2087 Intergalactic Soccer Cup?",
+    "expected_intent": "factual",
+    "expected_answer_keywords": [],
+    "expected_tool": null,
+    "is_edge_case": true,
+    "category": "no_data",
+    "force_intent": null
+  },
+  {
+    "query": "xyznonexistent team next match",
+    "expected_intent": "hype",
+    "expected_answer_keywords": ["league"],
+    "expected_tool": null,
+    "is_edge_case": true,
+    "category": "unknown_team",
+    "force_intent": "hype"
+  }
+]

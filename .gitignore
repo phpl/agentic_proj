@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.hypothesis/
+htmlcov/
+.coverage
+
+# ChromaDB
+chroma_data/
+
+# Promptfoo
+evaluation/promptfoo/output/
+evaluation/promptfoo/.promptfoo/
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
